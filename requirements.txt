@@ -1,4 +1,12 @@
-mcp
+chromadb
 fastmcp
+httpx
+langgraph
+mcp
 openai
-python-dotenv
+pydantic
+pytest
+python-dotenvfastapi
+pyyaml
+sentence-transformers
+uvicorn
