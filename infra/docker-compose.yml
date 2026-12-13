@@ -1,0 +1,8 @@
+services:
+  gateway:
+    build: .
+    ports: ["8000:8000"]
+  opa:
+    image: openpolicyagent/opa:latest
+    ports: ["8181:8181"]
+  # TODO: add orchestrator, mcp-itsm (8001), mcp-device (8002), mcp-kb (8003), approval (8004), notification (8005), analytics (8006), redis, postgres

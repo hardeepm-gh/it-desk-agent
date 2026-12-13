@@ -1,0 +1,43 @@
+app:
+  name: it-agent-mcp-v2
+  env: lab
+  log_level: INFO
+tenants:
+  - id: tenant-acme
+    name: "Acme Corp"
+    itsm_provider: mock
+    kb_sources: [confluence, notion]
+    channels: [slack, teams, web]
+    language: en
+    timezone: America/Los_Angeles
+itsm:
+  provider: mock
+  base_url: ${ITSM_BASE_URL}
+  api_key_env: ITSM_API_KEY
+  timeout_seconds: 10
+device:
+  provider: mock
+  timeout_seconds: 15
+kb:
+  provider: chromadb
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  top_k: 5
+  ingest_schedule: "0 * * * *"
+policy:
+  opa_url: http://opa:8181/v1/data/agent/allow
+  confidence_threshold: 0.70
+  max_retries: 2
+  require_approval_for: [reset_password, unlock_account]
+memory:
+  redis_url: ${REDIS_URL}
+  postgres_url: ${POSTGRES_URL}
+observability:
+  langsmith_enabled: true
+  prometheus_port: 9090
+gateway:
+  slack_enabled: true
+  teams_enabled: true
+  web_enabled: true
+  rate_limit_per_minute: 60
+deployment:
+  mode: compose

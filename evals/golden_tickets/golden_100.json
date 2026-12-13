@@ -1,0 +1,122 @@
+[
+  {
+    "ticket_id": "GOLD-001",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-002",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-003",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-004",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-005",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-006",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-007",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-008",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-009",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  },
+  {
+    "ticket_id": "GOLD-010",
+    "category": "printer",
+    "expected_kb_doc": "01-printer-queue.md",
+    "expected_tools": [
+      "ticket_get",
+      "kb_search",
+      "check_status",
+      "clear_print_queue"
+    ],
+    "expected_verified": true
+  }
+]
