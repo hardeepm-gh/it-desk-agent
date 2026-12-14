@@ -72,7 +72,8 @@ class GLPIAdapter(BaseITSMAdapter):
         # Map agent fields -> GLPI Ticket fields. Only allowlist, never free-form.
         allowed = {"status": "status", "priority": "priority", "category": "itilcategories_id",
                    "assigned_to": "users_id_assign", "name": "name", "content": "content"}
-        payload = {"input": {allowed[k]: v for k, v in fields.items() if k in allowed}}
+        _sm={"new":1,"assigned":2,"processing":2,"planned":3,"pending":4,"escalated":4,"solved":5,"closed":6}; fields=dict(fields); 
+        if "status" in fields and isinstance(fields["status"], str): fields["status"]=_sm.get(fields["status"].lower(), 2); payload = {"input": {allowed[k]: v for k, v in fields.items() if k in allowed}}
         if not payload["input"]:
             return {"ticket_id": ticket_id, "updated": {}, "note": "no mappable fields"}
         async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:
@@ -92,7 +93,7 @@ class GLPIAdapter(BaseITSMAdapter):
         return {"asset_id": asset_id, "status": "not_found"}
 
     async def add_followup(self, ticket_id: str, note: str, visibility: str = "internal") -> Dict[str, Any]:
-        payload = {"input": {"content": note, "is_private": 1 if visibility == "internal" else 0}}
+        payload = {"input": {"itemtype": "Ticket", "items_id": int(ticket_id), "content": note, "is_private": 1 if visibility == "internal" else 0}}
         async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:
             r = await c.post(f"{self.base_url}/Ticket/{ticket_id}/ITILFollowup", headers=await self._headers(), json=payload)
             r.raise_for_status()
@@ -102,7 +103,7 @@ class GLPIAdapter(BaseITSMAdapter):
         if not kb_doc_id:
             raise ValueError("kb_doc_id is required — GLPI solution must cite KB")
         content = f"{solution}\n\n[KB: {kb_doc_id}] [Agent: it-agent-mcp-v2]"
-        payload = {"input": {"content": content}}
+        payload = {"input": {"itemtype": "Ticket", "items_id": int(ticket_id), "content": content}}
         async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:
             r = await c.post(f"{self.base_url}/Ticket/{ticket_id}/ITILSolution", headers=await self._headers(), json=payload)
             r.raise_for_status()
