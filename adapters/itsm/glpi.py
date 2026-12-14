@@ -73,7 +73,7 @@ class GLPIAdapter(BaseITSMAdapter):
         allowed = {"status": "status", "priority": "priority", "category": "itilcategories_id",
                    "assigned_to": "users_id_assign", "name": "name", "content": "content"}
         _sm={"new":1,"assigned":2,"processing":2,"planned":3,"pending":4,"escalated":4,"solved":5,"closed":6}; fields=dict(fields); 
-        if "status" in fields and isinstance(fields["status"], str): fields["status"]=_sm.get(fields["status"].lower(), 2); payload = {"input": {allowed[k]: v for k, v in fields.items() if k in allowed}}
+        if "status" in fields: v=fields["status"]; fields["status"]=int(v) if isinstance(v,str) and v.isdigit() else _sm.get(v.lower(), 2) if isinstance(v,str) else v; payload = {"input": {allowed[k]: v for k, v in fields.items() if k in allowed}}
         if not payload["input"]:
             return {"ticket_id": ticket_id, "updated": {}, "note": "no mappable fields"}
         async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:

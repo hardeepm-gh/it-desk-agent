@@ -26,7 +26,7 @@ def test_update_ticket_allowlists_fields():
              patch.object(GLPIAdapter,"_headers", return_value={"App-Token":"x"}):
             mock_put.return_value=FakeResp({"id":"1"})
             out=await a.update_ticket("1",{"status":"5","evil_field":"drop me"})
-            assert out["updated"]=={"status":"5"}
+            assert out["updated"]=={"status":5}
             assert "evil_field" not in str(mock_put.call_args)
     asyncio.run(run())
 
