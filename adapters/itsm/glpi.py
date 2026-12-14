@@ -107,6 +107,7 @@ class GLPIAdapter(BaseITSMAdapter):
         async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:
             r = await c.post(f"{self.base_url}/Ticket/{ticket_id}/ITILSolution", headers=await self._headers(), json=payload)
             r.raise_for_status()
+        await self.update_ticket(ticket_id, {"status": "solved"})
         return {"ticket_id": ticket_id, "solution": solution, "kb_doc_id": kb_doc_id, "glpi": r.json()}
 
     async def assign_ticket(self, ticket_id: str, queue: str) -> Dict[str, Any]:
