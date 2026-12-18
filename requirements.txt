@@ -6,7 +6,8 @@ mcp
 openai
 pydantic
 pytest
-python-dotenvfastapi
+python-dotenv
+fastapi
 pyyaml
 sentence-transformers
 uvicorn
