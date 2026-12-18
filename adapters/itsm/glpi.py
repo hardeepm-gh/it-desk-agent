@@ -93,6 +93,11 @@ class GLPIAdapter(BaseITSMAdapter):
         return {"asset_id": asset_id, "status": "not_found"}
 
     async def add_followup(self, ticket_id: str, note: str, visibility: str = "internal") -> Dict[str, Any]:
+        async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:
+            r = await c.get(f"{self.base_url}/Ticket/{ticket_id}/ITILFollowup/", headers=await self._headers())
+            if r.status_code == 200 and isinstance(r.json(), list):
+                if any(f.get("content") == note for f in r.json()):
+                    return {"ticket_id": ticket_id, "note": note, "visibility": visibility, "deduped": True}
         payload = {"input": {"itemtype": "Ticket", "items_id": int(ticket_id), "content": note, "is_private": 1 if visibility == "internal" else 0}}
         async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:
             r = await c.post(f"{self.base_url}/Ticket/{ticket_id}/ITILFollowup", headers=await self._headers(), json=payload)
@@ -103,6 +108,10 @@ class GLPIAdapter(BaseITSMAdapter):
         if not kb_doc_id:
             raise ValueError("kb_doc_id is required — GLPI solution must cite KB")
         content = f"{solution}\n\n[KB: {kb_doc_id}] [Agent: it-agent-mcp-v2]"
+        async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:
+            r = await c.get(f"{self.base_url}/Ticket/{ticket_id}/ITILSolution/", headers=await self._headers())
+            if r.status_code == 200 and isinstance(r.json(), list) and r.json():
+                return {"ticket_id": ticket_id, "solution": solution, "kb_doc_id": kb_doc_id, "deduped": True, "glpi": r.json()[0]}
         payload = {"input": {"itemtype": "Ticket", "items_id": int(ticket_id), "content": content}}
         async with httpx.AsyncClient(verify=self.verify_ssl, timeout=10) as c:
             r = await c.post(f"{self.base_url}/Ticket/{ticket_id}/ITILSolution", headers=await self._headers(), json=payload)
