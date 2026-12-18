@@ -25,6 +25,8 @@ def classify(text: str) -> str:
         if any(k in t for k in keys): return cat
     return "generic kb selfhelp"
 async def _run(payload: dict):
+    if isinstance(payload.get("item"), dict):
+        payload={**payload["item"], **{k:v for k,v in payload.items() if k!="item"}}
     ticket_id=str(payload.get("ticket_id") or payload.get("id") or payload.get("items_id") or "GOLD-001")
     category=payload.get("category") or classify(f"{payload.get('name','')} {payload.get('content','')} {payload.get('title','')}")
     state={"ticket_id":ticket_id,"category":category,"tenant_id":payload.get("tenant_id","tenant-acme"),
