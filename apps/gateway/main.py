@@ -3,17 +3,45 @@ from apps.orchestrator.agent_v2 import build_graph
 app=FastAPI(title="it-agent gateway")
 @app.get("/health")
 async def health(): return {"status":"ok"}
+_CATEGORY_RULES=[
+ ("account unlock",["unlock","locked"]),
+ ("password reset",["password"]),
+ ("vpn not connecting",["vpn"]),
+ ("outlook email",["outlook","email"]),
+ ("teams zoom av",["teams","zoom"]),
+ ("laptop slow disk full",["laptop slow","disk full","slow laptop"]),
+ ("software install",["install"]),
+ ("software repair",["repair","crash","not opening"]),
+ ("access request",["access request","access to"]),
+ ("group membership",["group membership","distribution list","security group"]),
+ ("new joiner",["new joiner","onboarding","new starter"]),
+ ("hardware request",["hardware","new laptop","monitor","headset","keyboard"]),
+ ("wifi offline",["wifi","wi-fi","wireless"]),
+ ("printer queue",["printer","printing"]),
+]
+def classify(text: str) -> str:
+    t=(text or "").lower()
+    for cat,keys in _CATEGORY_RULES:
+        if any(k in t for k in keys): return cat
+    return "generic kb selfhelp"
+async def _run(payload: dict):
+    ticket_id=str(payload.get("ticket_id") or payload.get("id") or payload.get("items_id") or "GOLD-001")
+    category=payload.get("category") or classify(f"{payload.get('name','')} {payload.get('content','')} {payload.get('title','')}")
+    state={"ticket_id":ticket_id,"category":category,"tenant_id":payload.get("tenant_id","tenant-acme"),
+           "user_id":payload.get("user_id","user-1"),"approval_status":payload.get("approval_status",""),
+           "channel":payload.get("channel","webhook")}
+    result=await build_graph().ainvoke(state)
+    return {"ticket_id":ticket_id,"category":category,"verified":result.get("verified"),
+            "escalation_reason":result.get("escalation_reason"),
+            "kb_docs":[d.get("doc_id") for d in result.get("kb_docs",[])],
+            "tool_results":result.get("tool_results",[])}
 @app.post("/webhook")
-async def webhook(payload: dict): return {"received": True, "ticket_hint": payload.get("ticket_id")}
+async def webhook(payload: dict):
+    result=await _run(payload)
+    return {"received":True, **result}
 @app.post("/ticket/run")
 async def run_ticket(payload: dict):
-    """Run one ticket through the orchestrator. Body: {ticket_id, category, tenant_id, user_id, approval_status?}"""
-    state = {"ticket_id": payload.get("ticket_id","GOLD-001"), "category": payload.get("category","printer"),
-             "tenant_id": payload.get("tenant_id","tenant-acme"), "user_id": payload.get("user_id","user-1"),
-             "approval_status": payload.get("approval_status",""), "channel": payload.get("channel","web")}
-    result = await build_graph().ainvoke(state)
-    return {"ticket_id": state["ticket_id"], "verified": result.get("verified"), "escalation_reason": result.get("escalation_reason"),
-            "kb_docs": [d.get("doc_id") for d in result.get("kb_docs",[])], "tool_results": result.get("tool_results",[])}
+    return await _run(payload)
 @app.get("/kb/search")
 async def kb_search_api(q: str, tenant_id: str="tenant-acme"):
     from adapters.kb.search import kb_search
