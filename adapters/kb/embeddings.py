@@ -9,5 +9,9 @@ def embed_text(text: str):
             _model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
         return _model.encode([text])[0].tolist()
     except Exception:
-        h = hashlib.sha256(text.encode()).digest()
-        return [b/255.0 for b in h[:384]]
+        out=[]
+        seed=text.encode()
+        while len(out)<384:
+            seed=hashlib.sha256(seed).digest()
+            out.extend(b/255.0 for b in seed)
+        return out[:384]
