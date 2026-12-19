@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, BackgroundTasks
 import json
 from apps.orchestrator.agent_v2 import build_graph
 app=FastAPI(title="it-agent gateway")
@@ -39,10 +39,10 @@ async def _run(payload: dict):
             "kb_docs":[d.get("doc_id") for d in result.get("kb_docs",[])],
             "tool_results":result.get("tool_results",[])}
 @app.post("/webhook")
-async def webhook(request: Request):
+async def webhook(request: Request, background: BackgroundTasks):
     payload=json.loads(await request.body() or b"{}")
-    result=await _run(payload)
-    return {"received":True, **result}
+    background.add_task(_run, payload)
+    return {"received":True}
 @app.post("/ticket/run")
 async def run_ticket(payload: dict):
     return await _run(payload)
