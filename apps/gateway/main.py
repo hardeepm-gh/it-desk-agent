@@ -41,8 +41,27 @@ async def _run(payload: dict):
 @app.post("/webhook")
 async def webhook(request: Request, background: BackgroundTasks):
     payload=json.loads(await request.body() or b"{}")
-    background.add_task(_run, payload)
+    background.add_task(_run_tracked, payload)
     return {"received":True}
+_pending={}
+_orig_run=_run
+async def _run_tracked(payload: dict):
+    r=await _orig_run(payload)
+    if r.get("escalation_reason")=="awaiting human approval":
+        _pending[r["ticket_id"]]=payload
+    return r
+@app.post("/approval/{ticket_id}")
+async def approval_endpoint(ticket_id: str, payload: dict, background: BackgroundTasks):
+    decision=payload.get("decision","approved")
+    original=_pending.pop(ticket_id, {"ticket_id":ticket_id,"name":payload.get("name",""),"category":payload.get("category","")})
+    if isinstance(original.get("item"), dict):
+        original={**original["item"]}
+    original={**original, "ticket_id":ticket_id, "approval_status":decision}
+    background.add_task(_orig_run, original)
+    return {"ticket_id":ticket_id,"decision":decision,"resumed":True}
+@app.get("/approval/pending")
+async def approval_pending():
+    return {"pending":list(_pending.keys())}
 @app.post("/ticket/run")
 async def run_ticket(payload: dict):
     return await _run(payload)
