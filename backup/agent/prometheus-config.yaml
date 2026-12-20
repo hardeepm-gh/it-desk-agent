@@ -1,0 +1,43 @@
+apiVersion: v1
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+    rule_files:
+      - /etc/prometheus/rules/prism.yml
+    alerting:
+      alertmanagers:
+      - static_configs:
+        - targets: ["alertmanager:9093"]
+    scrape_configs:
+    - job_name: prometheus
+      static_configs:
+      - targets: ["localhost:9090"]
+    - job_name: prism-correlator
+      static_configs:
+      - targets: ["correlator:8089"]
+    - job_name: prism-remediator
+      static_configs:
+      - targets: ["remediator:8090"]
+    - job_name: prism-approval-gateway
+      static_configs:
+      - targets: ["approval-gateway:8087"]
+    - job_name: prism-demo-app
+      static_configs:
+      - targets: ["demo-app:8096"]
+    - job_name: prism-cockpit
+      static_configs:
+      - targets: ["cockpit:8095"]
+    - job_name: it-desk-gateway
+      static_configs:
+      - targets: ["it-desk-gateway:80"]
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"prometheus.yml":"global:\n  scrape_interval: 15s\nrule_files:\n  - /etc/prometheus/rules/prism.yml\nalerting:\n  alertmanagers:\n  - static_configs:\n    - targets: [\"alertmanager:9093\"]\nscrape_configs:\n- job_name: prometheus\n  static_configs:\n  - targets: [\"localhost:9090\"]\n- job_name: prism-correlator\n  static_configs:\n  - targets: [\"correlator:8089\"]\n- job_name: prism-remediator\n  static_configs:\n  - targets: [\"remediator:8090\"]\n- job_name: prism-approval-gateway\n  static_configs:\n  - targets: [\"approval-gateway:8087\"]\n- job_name: prism-demo-app\n  static_configs:\n  - targets: [\"demo-app:8096\"]\n- job_name: prism-cockpit\n  static_configs:\n  - targets: [\"cockpit:8095\"]\n- job_name: it-desk-gateway\n  static_configs:\n  - targets: [\"it-desk-gateway:80\"]\n"},"kind":"ConfigMap","metadata":{"annotations":{},"creationTimestamp":"2026-11-20T00:46:34Z","name":"prometheus-config","namespace":"aiops-m5","resourceVersion":"3355740","uid":"63d522db-426f-4eb7-80a5-33984be920fd"}}
+  creationTimestamp: "2026-11-20T00:46:34Z"
+  name: prometheus-config
+  namespace: aiops-m5
+  resourceVersion: "5898842"
+  uid: 63d522db-426f-4eb7-80a5-33984be920fd
