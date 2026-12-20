@@ -59,6 +59,21 @@ Edit only `config.yaml` for tenant + ITSM provider. Secrets via env vars — nev
 
 See [docs/DEMO.md](docs/DEMO.md).
 
+### Agent Operations (Stop / Start / Test)
+
+Dedicated agent container only. Shared GLPI, MariaDB, and Prometheus
+are never touched.
+
+    ./scripts/agent.sh stop
+    ./scripts/agent.sh start
+    ./scripts/agent.sh test
+    ./scripts/agent.sh status
+
+stop frees resources. start restarts and waits for rollout.
+test checks health, creates a VPN ticket, verifies Solved.
+Config backup in backup/agent. Image tar and webhook secret are
+local only, gitignored. While stopped, tickets queue unsolved.
+
 ## 🎬 Demo (V1)
 
 User: Fix T001
