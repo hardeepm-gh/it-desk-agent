@@ -55,6 +55,10 @@ Edit only `config.yaml` for tenant + ITSM provider. Secrets via env vars — nev
 
 ---
 
+### Live GLPI Demo (Verified)
+
+See [docs/DEMO.md](docs/DEMO.md).
+
 ## 🎬 Demo (V1)
 
 User: Fix T001
