@@ -1,0 +1,708 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-alertmanager-egress-to-correlator","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":8089,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"correlator"}}}]}],"podSelector":{"matchLabels":{"app":"alertmanager"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-23T20:11:25Z"
+    generation: 1
+    name: allow-alertmanager-egress-to-correlator
+    namespace: aiops-m5
+    resourceVersion: "3338993"
+    uid: b550c72c-a890-44db-bebb-70c47f084c93
+  spec:
+    egress:
+    - ports:
+      - port: 8089
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: correlator
+    podSelector:
+      matchLabels:
+        app: alertmanager
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-alertmanager-to-correlator","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"alertmanager"}}}],"ports":[{"port":8089,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"correlator"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-23T20:11:25Z"
+    generation: 1
+    name: allow-alertmanager-to-correlator
+    namespace: aiops-m5
+    resourceVersion: "3338992"
+    uid: e9cf01c7-efcd-4663-b31c-22018748cee2
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: alertmanager
+      ports:
+      - port: 8089
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: correlator
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-cockpit-egress-to-correlator","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":8089,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"correlator"}}}]}],"podSelector":{"matchLabels":{"app":"cockpit"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-23T20:30:01Z"
+    generation: 1
+    name: allow-cockpit-egress-to-correlator
+    namespace: aiops-m5
+    resourceVersion: "3343045"
+    uid: ec3839e7-40cc-46e6-baad-2c539e04e334
+  spec:
+    egress:
+    - ports:
+      - port: 8089
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: correlator
+    podSelector:
+      matchLabels:
+        app: cockpit
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-cockpit-egress-to-prometheus","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":9090,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"prometheus"}}}]}],"podSelector":{"matchLabels":{"app":"cockpit"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-23T20:27:19Z"
+    generation: 1
+    name: allow-cockpit-egress-to-prometheus
+    namespace: aiops-m5
+    resourceVersion: "3342425"
+    uid: 34f60123-6046-4d1a-b190-4f9b1eecb0d2
+  spec:
+    egress:
+    - ports:
+      - port: 9090
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: prometheus
+    podSelector:
+      matchLabels:
+        app: cockpit
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-cockpit-to-correlator","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"cockpit"}}}],"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"correlator"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-10-18T20:24:57Z"
+    generation: 2
+    name: allow-cockpit-to-correlator
+    namespace: aiops-m5
+    resourceVersion: "3354319"
+    uid: a58161e0-86c6-4bdc-8bdb-75ac641389d6
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: cockpit
+      ports:
+      - port: 8089
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: correlator
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-cockpit-to-prometheus","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"cockpit"}}}],"ports":[{"port":9090,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"prometheus"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-23T20:27:19Z"
+    generation: 1
+    name: allow-cockpit-to-prometheus
+    namespace: aiops-m5
+    resourceVersion: "3342426"
+    uid: 40123066-e29b-4ba8-8e67-503259943a20
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: cockpit
+      ports:
+      - port: 9090
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: prometheus
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-correlator-egress-to-glpi","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":80,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"glpi"}}}]}],"podSelector":{"matchLabels":{"app":"correlator"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-22T00:01:24Z"
+    generation: 1
+    name: allow-correlator-egress-to-glpi
+    namespace: aiops-m5
+    resourceVersion: "3176954"
+    uid: e68c7ed0-bd04-40ae-b353-53a15271ec94
+  spec:
+    egress:
+    - ports:
+      - port: 80
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: glpi
+    podSelector:
+      matchLabels:
+        app: correlator
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-correlator-to-glpi","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"correlator"}}}],"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"glpi"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-22T00:01:24Z"
+    generation: 1
+    name: allow-correlator-to-glpi
+    namespace: aiops-m5
+    resourceVersion: "3176953"
+    uid: b6e0148d-86fc-4593-b1ca-18161471010a
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: correlator
+      ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: glpi
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-dns-egress","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-10-18T20:24:57Z"
+    generation: 1
+    name: allow-dns-egress
+    namespace: aiops-m5
+    resourceVersion: "85200"
+    uid: ffec20ef-2d89-4ae4-ba48-6c6fd1f8df31
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-glpi-egress-to-it-desk-gateway","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":8000,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"it-desk-gateway"}}}]}],"podSelector":{"matchLabels":{"app":"glpi"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-19T18:46:32Z"
+    generation: 1
+    name: allow-glpi-egress-to-it-desk-gateway
+    namespace: aiops-m5
+    resourceVersion: "5846639"
+    uid: 217b1412-e939-462f-9ea6-7d568893443e
+  spec:
+    egress:
+    - ports:
+      - port: 8000
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: it-desk-gateway
+    podSelector:
+      matchLabels:
+        app: glpi
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-glpi-egress-to-mariadb","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":3306,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"glpi-mariadb"}}}]}],"podSelector":{"matchLabels":{"app":"glpi"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-21T19:07:15Z"
+    generation: 1
+    name: allow-glpi-egress-to-mariadb
+    namespace: aiops-m5
+    resourceVersion: "3155689"
+    uid: 8895d42c-e7d8-49b4-a8e0-45797ead8e08
+  spec:
+    egress:
+    - ports:
+      - port: 3306
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: glpi-mariadb
+    podSelector:
+      matchLabels:
+        app: glpi
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-glpi-to-it-desk-gateway","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"glpi"}}}],"ports":[{"port":8000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"it-desk-gateway"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-19T18:46:32Z"
+    generation: 1
+    name: allow-glpi-to-it-desk-gateway
+    namespace: aiops-m5
+    resourceVersion: "5846640"
+    uid: fefa2bdc-56e9-4cce-9995-e76d51267a5d
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: glpi
+      ports:
+      - port: 8000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: it-desk-gateway
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-glpi-to-mariadb","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"glpi"}}}],"ports":[{"port":3306,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"glpi-mariadb"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-21T19:04:50Z"
+    generation: 1
+    name: allow-glpi-to-mariadb
+    namespace: aiops-m5
+    resourceVersion: "3155183"
+    uid: fd83e864-8ab4-4d9f-ad0a-68f16654dd45
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: glpi
+      ports:
+      - port: 3306
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: glpi-mariadb
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-it-desk-gateway-egress-to-glpi","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":80,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"glpi"}}}]}],"podSelector":{"matchLabels":{"app":"it-desk-gateway"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-19T18:46:32Z"
+    generation: 1
+    name: allow-it-desk-gateway-egress-to-glpi
+    namespace: aiops-m5
+    resourceVersion: "5846641"
+    uid: 12523723-2c04-4687-b37b-9da64968528c
+  spec:
+    egress:
+    - ports:
+      - port: 80
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: glpi
+    podSelector:
+      matchLabels:
+        app: it-desk-gateway
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-it-desk-gateway-to-glpi","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"it-desk-gateway"}}}],"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"glpi"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-19T18:46:32Z"
+    generation: 1
+    name: allow-it-desk-gateway-to-glpi
+    namespace: aiops-m5
+    resourceVersion: "5846642"
+    uid: 4580d0da-4ecf-42a5-b88f-212ee19682a2
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: it-desk-gateway
+      ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: glpi
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-egress-to-alertmanager","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":9093,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"alertmanager"}}}]}],"podSelector":{"matchLabels":{"app":"prometheus"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-23T20:11:25Z"
+    generation: 1
+    name: allow-prometheus-egress-to-alertmanager
+    namespace: aiops-m5
+    resourceVersion: "3338991"
+    uid: 03afbaf7-dd90-4c52-8433-d2cbf331e1ff
+  spec:
+    egress:
+    - ports:
+      - port: 9093
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: alertmanager
+    podSelector:
+      matchLabels:
+        app: prometheus
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-egress-to-demo-app","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":8096,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"demo-app"}}}]}],"podSelector":{"matchLabels":{"app":"prometheus"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-23T21:30:43Z"
+    generation: 1
+    name: allow-prometheus-egress-to-demo-app
+    namespace: aiops-m5
+    resourceVersion: "3355815"
+    uid: 06120cc8-5c64-4ca9-9c36-0d43aeae3384
+  spec:
+    egress:
+    - ports:
+      - port: 8096
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: demo-app
+    podSelector:
+      matchLabels:
+        app: prometheus
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-egress-to-it-desk-gateway","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":8000,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"it-desk-gateway"}}}]}],"podSelector":{"matchLabels":{"app":"prometheus"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T19:03:05Z"
+    generation: 1
+    name: allow-prometheus-egress-to-it-desk-gateway
+    namespace: aiops-m5
+    resourceVersion: "5898844"
+    uid: d3b25e0d-afc5-4875-b171-96bdf5b66bb9
+  spec:
+    egress:
+    - ports:
+      - port: 8000
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: it-desk-gateway
+    podSelector:
+      matchLabels:
+        app: prometheus
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-egress-to-prism","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":8089,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"correlator"}}}]},{"ports":[{"port":8090,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"remediator"}}}]},{"ports":[{"port":8087,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"approval-gateway"}}}]},{"ports":[{"port":8095,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"cockpit"}}}]}],"podSelector":{"matchLabels":{"app":"prometheus"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-22T23:39:23Z"
+    generation: 1
+    name: allow-prometheus-egress-to-prism
+    namespace: aiops-m5
+    resourceVersion: "3259849"
+    uid: b4946ed4-9d36-4fc1-921e-490323ee89dc
+  spec:
+    egress:
+    - ports:
+      - port: 8089
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: correlator
+    - ports:
+      - port: 8090
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: remediator
+    - ports:
+      - port: 8087
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: approval-gateway
+    - ports:
+      - port: 8095
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: cockpit
+    podSelector:
+      matchLabels:
+        app: prometheus
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-scrape-prism","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prometheus"}}}],"ports":[{"port":8089,"protocol":"TCP"},{"port":8090,"protocol":"TCP"},{"port":8087,"protocol":"TCP"},{"port":8095,"protocol":"TCP"}]}],"podSelector":{"matchExpressions":[{"key":"app","operator":"In","values":["correlator","remediator","approval-gateway","cockpit"]}]},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-22T23:39:23Z"
+    generation: 1
+    name: allow-prometheus-scrape-prism
+    namespace: aiops-m5
+    resourceVersion: "3259850"
+    uid: 04316f14-614c-4132-a4e6-b0f37432acc3
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prometheus
+      ports:
+      - port: 8089
+        protocol: TCP
+      - port: 8090
+        protocol: TCP
+      - port: 8087
+        protocol: TCP
+      - port: 8095
+        protocol: TCP
+    podSelector:
+      matchExpressions:
+      - key: app
+        operator: In
+        values:
+        - correlator
+        - remediator
+        - approval-gateway
+        - cockpit
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-to-alertmanager","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prometheus"}}}],"ports":[{"port":9093,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"alertmanager"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-23T20:11:25Z"
+    generation: 1
+    name: allow-prometheus-to-alertmanager
+    namespace: aiops-m5
+    resourceVersion: "3338990"
+    uid: 7a9a3914-95c8-4be9-bc02-c962bceb3228
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prometheus
+      ports:
+      - port: 9093
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: alertmanager
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-to-demo-app","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prometheus"}}}],"ports":[{"port":8096,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"demo-app"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-23T21:30:43Z"
+    generation: 1
+    name: allow-prometheus-to-demo-app
+    namespace: aiops-m5
+    resourceVersion: "3355814"
+    uid: 1feb4e0f-fa25-4a33-b4a8-1883c07272aa
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prometheus
+      ports:
+      - port: 8096
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: demo-app
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-to-it-desk-gateway","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prometheus"}}}],"ports":[{"port":8000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"it-desk-gateway"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T19:03:05Z"
+    generation: 1
+    name: allow-prometheus-to-it-desk-gateway
+    namespace: aiops-m5
+    resourceVersion: "5898845"
+    uid: 08613f7f-3bd1-40b8-8967-d0a6272a47c6
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prometheus
+      ports:
+      - port: 8000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: it-desk-gateway
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"creationTimestamp":"2026-11-22T00:01:24Z","generation":1,"name":"allow-remediator-egress-to-glpi","namespace":"aiops-m5","resourceVersion":"3176954","uid":"e68c7ed0-bd04-40ae-b353-53a15271ec94"},"spec":{"egress":[{"ports":[{"port":80,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"glpi"}}}]}],"podSelector":{"matchLabels":{"app":"remediator"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-11-22T18:25:32Z"
+    generation: 1
+    name: allow-remediator-egress-to-glpi
+    namespace: aiops-m5
+    resourceVersion: "3205693"
+    uid: 44f4cafe-1bf9-4487-88cf-8ed96001545e
+  spec:
+    egress:
+    - ports:
+      - port: 80
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: glpi
+    podSelector:
+      matchLabels:
+        app: remediator
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"creationTimestamp":"2026-11-22T00:01:24Z","generation":1,"name":"allow-remediator-to-glpi","namespace":"aiops-m5","resourceVersion":"3176953","uid":"b6e0148d-86fc-4593-b1ca-18161471010a"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"remediator"}}}],"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"glpi"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-11-22T18:25:32Z"
+    generation: 1
+    name: allow-remediator-to-glpi
+    namespace: aiops-m5
+    resourceVersion: "3205692"
+    uid: 83082ab0-1487-4856-b37d-6a6a49cefb26
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: remediator
+      ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: glpi
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"aiops-m5"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-10-18T20:24:57Z"
+    generation: 1
+    name: default-deny-all
+    namespace: aiops-m5
+    resourceVersion: "85199"
+    uid: ff16f7c9-9167-4ef7-af67-96840ab077af
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+kind: List
+metadata:
+  resourceVersion: ""

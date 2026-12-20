@@ -5,3 +5,7 @@ database/
 HTTPS
 Paste
 Yes
+
+backup/agent/*.tar
+backup/agent/glpi-webhook.txt
+data/

@@ -1,0 +1,136 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "3"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"it-desk-gateway","namespace":"aiops-m5"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"it-desk-gateway"}},"template":{"metadata":{"labels":{"app":"it-desk-gateway"}},"spec":{"containers":[{"env":[{"name":"GLPI_BASE_URL","value":"http://glpi/apirest.php"},{"name":"ITSM_PROVIDER","value":"glpi"},{"name":"CHROMA_PATH","value":"/app/data/chroma"}],"envFrom":[{"secretRef":{"name":"it-desk-gateway"}}],"image":"it-desk-gateway:local","imagePullPolicy":"Never","name":"gateway","ports":[{"containerPort":8000}],"readinessProbe":{"httpGet":{"path":"/health","port":8000},"initialDelaySeconds":5,"periodSeconds":5},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"privileged":false,"runAsNonRoot":true,"runAsUser":1000}}],"securityContext":{"fsGroup":1000,"runAsNonRoot":true,"runAsUser":1000}}}}}
+    creationTimestamp: "2026-12-18T20:10:13Z"
+    generation: 24
+    name: it-desk-gateway
+    namespace: aiops-m5
+    resourceVersion: "5899388"
+    uid: 9501f59f-c287-4bf0-bb51-8eee030fc1f7
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: it-desk-gateway
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-12-18T14:00:19-08:00"
+        labels:
+          app: it-desk-gateway
+      spec:
+        containers:
+        - env:
+          - name: GLPI_BASE_URL
+            value: http://glpi/apirest.php
+          - name: ITSM_PROVIDER
+            value: glpi
+          - name: CHROMA_PATH
+            value: /app/data/chroma
+          envFrom:
+          - secretRef:
+              name: it-desk-gateway
+          image: it-desk-gateway:local
+          imagePullPolicy: Never
+          name: gateway
+          ports:
+          - containerPort: 8000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: 8000
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: "1"
+              memory: 2Gi
+            requests:
+              cpu: 250m
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            privileged: false
+            runAsNonRoot: true
+            runAsUser: 1000
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-12-18T20:10:13Z"
+      lastUpdateTime: "2026-12-19T23:24:31Z"
+      message: ReplicaSet "it-desk-gateway-7c8fdf7887" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-20T19:05:44Z"
+      lastUpdateTime: "2026-12-20T19:05:44Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 24
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"it-desk-gateway","namespace":"aiops-m5"},"spec":{"ports":[{"port":8000,"targetPort":8000}],"selector":{"app":"it-desk-gateway"}}}
+    creationTimestamp: "2026-12-18T20:09:21Z"
+    name: it-desk-gateway
+    namespace: aiops-m5
+    resourceVersion: "5739571"
+    uid: 4e62e936-b07d-49c7-847b-dd27cdac1f93
+  spec:
+    clusterIP: 10.96.170.201
+    clusterIPs:
+    - 10.96.170.201
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      app: it-desk-gateway
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""
