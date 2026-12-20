@@ -41,9 +41,15 @@ async def _run(payload: dict):
 @app.post("/webhook")
 async def webhook(request: Request, background: BackgroundTasks):
     payload=json.loads(await request.body() or b"{}")
+    item=payload.get("item",{}) if isinstance(payload.get("item"),dict) else payload
+    key=f"{item.get('id') or item.get('ticket_id')}:{payload.get('event','new')}:{item.get('date_creation') or item.get('date_mod') or ''}"
+    if key in _seen:
+        return {"received":True,"duplicate":True,"key":key}
+    _seen.add(key)
     background.add_task(_run_tracked, payload)
-    return {"received":True}
+    return {"received":True,"duplicate":False}
 _pending={}
+_seen=set()
 _orig_run=_run
 async def _run_tracked(payload: dict):
     r=await _orig_run(payload)
