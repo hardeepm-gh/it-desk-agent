@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Request, BackgroundTasks
-import json
+import json, time
+from fastapi.responses import PlainTextResponse
 from apps.orchestrator.agent_v2 import build_graph
 app=FastAPI(title="it-agent gateway")
 @app.get("/health")
@@ -44,15 +45,21 @@ async def webhook(request: Request, background: BackgroundTasks):
     item=payload.get("item",{}) if isinstance(payload.get("item"),dict) else payload
     key=f"{item.get('id') or item.get('ticket_id')}:{payload.get('event','new')}:{item.get('date_creation') or item.get('date_mod') or ''}"
     if key in _seen:
+        _metrics['duplicates']+=1
         return {"received":True,"duplicate":True,"key":key}
     _seen.add(key)
     background.add_task(_run_tracked, payload)
     return {"received":True,"duplicate":False}
 _pending={}
 _seen=set()
+_metrics={'processed':0,'solved':0,'escalated':0,'approval_pending_total':0,'duplicates':0,'duration_sum':0.0,'duration_count':0}
 _orig_run=_run
 async def _run_tracked(payload: dict):
-    r=await _orig_run(payload)
+    t=time.time(); r=await _orig_run(payload)
+    _metrics['processed']+=1; _metrics['duration_sum']+=time.time()-t; _metrics['duration_count']+=1
+    if r.get("verified"): _metrics['solved']+=1
+    if r.get("escalation_reason")=="awaiting human approval": _metrics['approval_pending_total']+=1
+    elif r.get("escalation_reason"): _metrics['escalated']+=1
     if r.get("escalation_reason")=="awaiting human approval":
         _pending[r["ticket_id"]]=payload
     return r
@@ -71,6 +78,27 @@ async def approval_pending():
 @app.post("/ticket/run")
 async def run_ticket(payload: dict):
     return await _run(payload)
+@app.get("/metrics")
+async def metrics():
+    lines=[
+     "# HELP itdesk_tickets_processed_total Tickets processed by agent",
+     "# TYPE itdesk_tickets_processed_total counter",
+     f"itdesk_tickets_processed_total {_metrics['processed']}",
+     "# TYPE itdesk_tickets_solved_total counter",
+     f"itdesk_tickets_solved_total {_metrics['solved']}",
+     "# TYPE itdesk_tickets_escalated_total counter",
+     f"itdesk_tickets_escalated_total {_metrics['escalated']}",
+     "# TYPE itdesk_approval_pending gauge",
+     f"itdesk_approval_pending {len(_pending)}",
+     "# TYPE itdesk_approval_requests_total counter",
+     f"itdesk_approval_requests_total {_metrics['approval_pending_total']}",
+     "# TYPE itdesk_webhook_duplicates_total counter",
+     f"itdesk_webhook_duplicates_total {_metrics['duplicates']}",
+     "# TYPE itdesk_processing_duration_seconds summary",
+     f"itdesk_processing_duration_seconds_sum {_metrics['duration_sum']:.3f}",
+     f"itdesk_processing_duration_seconds_count {_metrics['duration_count']}",
+    ]
+    return PlainTextResponse("\n".join(lines)+"\n")
 @app.get("/kb/search")
 async def kb_search_api(q: str, tenant_id: str="tenant-acme"):
     from adapters.kb.search import kb_search
