@@ -8,10 +8,10 @@ items:
       kubectl.kubernetes.io/last-applied-configuration: |
         {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"it-desk-gateway","namespace":"aiops-m5"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"it-desk-gateway"}},"template":{"metadata":{"labels":{"app":"it-desk-gateway"}},"spec":{"containers":[{"env":[{"name":"GLPI_BASE_URL","value":"http://glpi/apirest.php"},{"name":"ITSM_PROVIDER","value":"glpi"},{"name":"CHROMA_PATH","value":"/app/data/chroma"}],"envFrom":[{"secretRef":{"name":"it-desk-gateway"}}],"image":"it-desk-gateway:local","imagePullPolicy":"Never","name":"gateway","ports":[{"containerPort":8000}],"readinessProbe":{"httpGet":{"path":"/health","port":8000},"initialDelaySeconds":5,"periodSeconds":5},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"privileged":false,"runAsNonRoot":true,"runAsUser":1000}}],"securityContext":{"fsGroup":1000,"runAsNonRoot":true,"runAsUser":1000}}}}}
     creationTimestamp: "2026-12-18T20:10:13Z"
-    generation: 18
+    generation: 24
     name: it-desk-gateway
     namespace: aiops-m5
-    resourceVersion: "5878700"
+    resourceVersion: "5899388"
     uid: 9501f59f-c287-4bf0-bb51-8eee030fc1f7
   spec:
     progressDeadlineSeconds: 600
@@ -90,13 +90,13 @@ items:
       reason: NewReplicaSetAvailable
       status: "True"
       type: Progressing
-    - lastTransitionTime: "2026-12-19T23:48:44Z"
-      lastUpdateTime: "2026-12-19T23:48:44Z"
+    - lastTransitionTime: "2026-12-20T19:05:44Z"
+      lastUpdateTime: "2026-12-20T19:05:44Z"
       message: Deployment has minimum availability.
       reason: MinimumReplicasAvailable
       status: "True"
       type: Available
-    observedGeneration: 18
+    observedGeneration: 24
     readyReplicas: 1
     replicas: 1
     terminatingReplicas: 0
@@ -233,6 +233,58 @@ items:
     podSelector:
       matchLabels:
         app: glpi
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-egress-to-it-desk-gateway","namespace":"aiops-m5"},"spec":{"egress":[{"ports":[{"port":8000,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"it-desk-gateway"}}}]}],"podSelector":{"matchLabels":{"app":"prometheus"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T19:03:05Z"
+    generation: 1
+    name: allow-prometheus-egress-to-it-desk-gateway
+    namespace: aiops-m5
+    resourceVersion: "5898844"
+    uid: d3b25e0d-afc5-4875-b171-96bdf5b66bb9
+  spec:
+    egress:
+    - ports:
+      - port: 8000
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: it-desk-gateway
+    podSelector:
+      matchLabels:
+        app: prometheus
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-prometheus-to-it-desk-gateway","namespace":"aiops-m5"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prometheus"}}}],"ports":[{"port":8000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"it-desk-gateway"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T19:03:05Z"
+    generation: 1
+    name: allow-prometheus-to-it-desk-gateway
+    namespace: aiops-m5
+    resourceVersion: "5898845"
+    uid: 08613f7f-3bd1-40b8-8967-d0a6272a47c6
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prometheus
+      ports:
+      - port: 8000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: it-desk-gateway
     policyTypes:
     - Ingress
 kind: List
